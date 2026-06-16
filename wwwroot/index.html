@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDeskSystem</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">HelpDeskSystem</p>
+            <h1>Система учета заявок пользователей</h1>
+        </div>
+        <a class="swagger-link" href="/swagger">Swagger</a>
+    </header>
+
+    <main class="layout">
+        <section class="panel form-panel" aria-labelledby="create-title">
+            <h2 id="create-title">Новая заявка</h2>
+            <form id="request-form">
+                <label>
+                    Тема
+                    <input id="title" name="title" type="text" maxlength="100" required>
+                </label>
+
+                <label>
+                    Описание
+                    <textarea id="description" name="description" maxlength="1000" required></textarea>
+                </label>
+
+                <label>
+                    Автор
+                    <input id="authorName" name="authorName" type="text" maxlength="100" required>
+                </label>
+
+                <label>
+                    Приоритет
+                    <select id="priority" name="priority" required>
+                        <option value="Низкий">Низкий</option>
+                        <option value="Средний" selected>Средний</option>
+                        <option value="Высокий">Высокий</option>
+                        <option value="Критический">Критический</option>
+                    </select>
+                </label>
+
+                <button type="submit">Создать заявку</button>
+            </form>
+            <p id="message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+            <div class="list-header">
+                <div>
+                    <h2 id="list-title">Заявки</h2>
+                    <p id="request-count">0 записей</p>
+                </div>
+                <button id="refresh-button" type="button" class="secondary">Обновить</button>
+            </div>
+            <div id="requests-list" class="requests-list"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
